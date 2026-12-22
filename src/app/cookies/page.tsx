@@ -61,7 +61,7 @@ export default function CookiePolicyPage() {
             <h2 className="font-serif text-2xl text-black">Your Choices</h2>
             <p>When you first visit our site, a cookie consent banner gives you the option to accept or decline non-essential cookies. If you decline:</p>
             <ul className="mt-3 space-y-2">
-              <li className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" /><span>Google Analytics will be disabled for your session</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" /><span>Google Analytics will not load</span></li>
               <li className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" /><span>Essential cookies (consent preference) will still be set</span></li>
               <li className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" /><span>The course catalog access cookie will still function if you register</span></li>
             </ul>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import ChatWidget from "@/components/ChatWidget";
 import { ORG_SCHEMA, WEBSITE_SCHEMA } from "@/lib/schema";
 import "./globals.css";
@@ -85,7 +85,6 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         {/* Schema.org structured data — Organization + Website */}
         <script
           type="application/ld+json"
@@ -93,19 +92,6 @@ export default function RootLayout({
             __html: JSON.stringify([ORG_SCHEMA, WEBSITE_SCHEMA]),
           }}
         />
-        {/* Google Analytics (GA4) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-1JGH1MD3XZ"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-1JGH1MD3XZ');
-          `}
-        </Script>
       </head>
       <body suppressHydrationWarning className="bg-white text-black min-h-screen flex flex-col">
         {/* Skip link — only visible when keyboard-focused. Lets keyboard
@@ -122,6 +108,8 @@ export default function RootLayout({
         <Footer />
         <ChatWidget />
         <CookieConsent />
+        {/* Google Analytics loads only after the visitor accepts cookies */}
+        <GoogleAnalytics />
       </body>
     </html>
   );

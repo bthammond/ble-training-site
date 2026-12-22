@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { CONSENT_ACCEPTED_EVENT } from "@/components/GoogleAnalytics";
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -20,6 +21,8 @@ export default function CookieConsent() {
     const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
     document.cookie = `ble_cookie_consent=accepted; expires=${expires}; path=/; SameSite=Lax`;
     setVisible(false);
+    // Analytics starts only now, after an explicit Accept
+    window.dispatchEvent(new Event(CONSENT_ACCEPTED_EVENT));
   };
 
   const decline = () => {

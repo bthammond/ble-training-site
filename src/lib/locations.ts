@@ -155,8 +155,8 @@ export const LOCATIONS: Location[] = [
     localPhoneE164: "+14195172160",
     centerEmail: "toledo@ble.training",
     manager: {
-      name: "Ina Jones",
-      initials: "IJ",
+      name: "Alena Burns",
+      initials: "AB",
       title: "Center Manager",
       email: "toledo@ble.training",
     },

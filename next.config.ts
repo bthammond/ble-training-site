@@ -89,16 +89,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // /blog was a stub route nobody linked to internally. Everything
-      // ships under /insights now. 308 preserves any external links and
-      // cached search results pointing at the old path.
-      { source: "/blog", destination: "/insights", permanent: true },
-      { source: "/blog/:path*", destination: "/insights", permanent: true },
-      // Intuitive alternative paths
-      { source: "/business-consulting", destination: "/consulting", permanent: true },
-      { source: "/testing-centers", destination: "/locations", permanent: true },
-      { source: "/testing", destination: "/locations", permanent: true },
-      { source: "/courses", destination: "https://learning.ble.training/store", permanent: true },
+      // This is the old copy of the website, replaced by www.ble.training.
+      // Everything forwards there; the live site already maps the old paths.
+      // Temporary (307) on purpose, so it can be switched back on if needed.
+      { source: "/:path*", destination: "https://www.ble.training/:path*", permanent: false },
     ];
   },
 };

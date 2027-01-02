@@ -90,9 +90,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // This is the old copy of the website, replaced by www.ble.training.
-      // Everything forwards there; the live site already maps the old paths.
-      // Temporary (307) on purpose, so it can be switched back on if needed.
-      { source: "/:path*", destination: "https://www.ble.training/:path*", permanent: false },
+      // Permanent (308) redirect so search engines transfer canonicals and link equity.
+      { source: "/:path*", destination: "https://www.ble.training/:path*", permanent: true },
     ];
   },
 };
